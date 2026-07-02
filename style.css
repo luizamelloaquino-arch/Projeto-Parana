@@ -1,1 +1,963 @@
+```python
+# Let's create an updated version of the index.html file with the requested CSS modifications.
+# The user wants:
+# - Colors matching the "Raízes Negras" theme (earthy, warm, deep tones).
+# - A background with a tree against a sunset (using a beautiful pure CSS/SVG implementation since external images are risky or can fail, or a high-quality CSS gradient with an SVG silhouette embedded as a data URI or styled cleanly).
+# - Extra bold / black typography headers.
+# - Responsive design (Desktop, Tablet, Mobile) using proper media queries.
+# - Smooth page transitions or smooth scroll, and smooth hover animations.
+# - Explicit custom interactive buttons for each category.
 
+html_content = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museu Virtual: Raízes Negras e a Identidade Paranaense</title>
+    <style>
+        /* Paleta de Cores Inspirada no Tema Raízes Negras e Pôr do Sol Africano/Paranaense */
+        :root {
+            --cor-fundo-Ceu: linear-gradient(to bottom, #ff4e50, #f9d423);
+            --cor-principal: #1a0f00; /* Marrom quase preto, muito denso */
+            --cor-secundaria: #e67e22; /* Laranja pôr do sol */
+            --cor-terracota: #a04000;
+            --cor-texto-claro: #fcf3cf;
+            --cor-texto-escuro: #2c1a04;
+            --cor-card-fundo: rgba(255, 255, 255, 0.93);
+            --cor-destaque: #d35400;
+        }
+
+        /* Configurações Globais e Transição Suave */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Black', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #1a0f00;
+            color: var(--cor-texto-escuro);
+            line-height: 1.6;
+            overflow-x: hidden;
+            opacity: 0;
+            animation: fadeInScreen 1.2s ease-in-out forwards;
+        }
+
+        /* Animação de Transição de Tela Suave ao Carregar */
+        @keyframes fadeInScreen {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cabeçalho Magnífico com Fundo de Pôr do Sol e Silhueta de Árvore (Baobá/Araucária Ancestral) */
+        header {
+            position: relative;
+            min-height: 75vh;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(26,15,0,0.95)), 
+                        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600'><defs><linearGradient id='sunset' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='%23ff4e50'/><stop offset='40%' stop-color='%23f9d423'/><stop offset='100%' stop-color='%231a0f00'/></linearGradient></defs><rect width='1440' height='600' fill='url(%23sunset)'/><path d='M720,600 C710,500 680,420 650,380 C600,380 550,340 520,300 C480,310 440,290 420,260 C430,230 470,220 500,240 C520,210 550,190 600,210 C620,170 600,120 650,80 C700,70 730,110 740,150 C780,130 830,120 860,160 C840,190 800,190 790,220 C830,230 870,260 850,300 C810,320 770,290 750,330 C740,390 730,500 720,600 Z' fill='%231a0f00'/><path d='M0,600 L1440,600 L1440,550 C1300,530 1100,570 900,540 C700,510 500,580 300,550 C150,535 50,560 0,550 Z' fill='%231a0f00'/></svg>");
+            background-size: cover;
+            background-position: center bottom;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            color: var(--cor-texto-claro);
+            border-bottom: 6px solid var(--cor-destaque);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 900; /* Extra Bold / Black */
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            text-shadow: 3px 3px 0px #000, -1px -1px 0px #000, 1px -1px 0px #000, -1px 1px 0px #000;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        header p {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f9d423;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            max-width: 800px;
+        }
+
+        /* Navegação Responsiva e Moderna */
+        nav {
+            background-color: #1a0f00;
+            border-bottom: 2px solid rgba(230, 126, 34, 0.3);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: var(--cor-texto-claro);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            margin: 0.3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border-radius: 30px;
+            border: 2px solid transparent;
+        }
+
+        nav a:hover {
+            background-color: var(--cor-secundaria);
+            color: var(--cor-principal);
+            transform: scale(1.05);
+            border-color: var(--cor-texto-claro);
+        }
+
+        /* Conteúdo Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .introducao {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 3rem;
+            background: var(--cor-card-fundo);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-left: 8px solid var(--cor-terracota);
+        }
+
+        .introducao h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--cor-principal);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .introducao p {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 1.2rem;
+            color: #3a2205;
+            font-weight: 600;
+        }
+
+        /* Grid da Galeria / Categorias */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .ala {
+            background: var(--cor-card-fundo);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border-top: 6px solid var(--cor-destaque);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ala:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(230, 126, 34, 0.3);
+        }
+
+        .ala-conteudo {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .ala-conteudo h2 {
+            color: var(--cor-principal);
+            margin-bottom: 1.2rem;
+            font-size: 1.6rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .ala-conteudo p {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            text-align: justify;
+            color: #4a2f0f;
+            font-weight: 500;
+            flex-grow: 1;
+        }
+
+        /* Botões Estilizados por Categoria */
+        .btn-interagir {
+            display: block;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-weight: 900;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--cor-texto-claro);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        /* Botão específico da categoria Quilombola */
+        .btn-quilombola {
+            background-color: #7e5109;
+            border-bottom: 4px solid #4a2f05;
+        }
+        .btn-quilombola:hover {
+            background-color: #a0670d;
+            transform: translateY(-2px);
+        }
+
+        /* Botão específico da categoria Erva-Mate/Açúcar */
+        .btn-trabalho {
+            background-color: #1e8449;
+            border-bottom: 4px solid #114b29;
+        }
+        .btn-trabalho:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        /* Botão específico da categoria Resistência */
+        .btn-resistencia {
+            background-color: #922b21;
+            border-bottom: 4px solid #5c1b14;
+        }
+        .btn-resistencia:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Modal Interativo */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.mostrar {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-conteudo {
+            background-color: var(--cor-texto-claro);
+            padding: 2.5rem;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.5);
+            border: 4px solid var(--cor-destaque);
+            transform: scale(0.8);
+            transition: transform 0.4s ease;
+        }
+
+        .modal.mostrar .modal-conteudo {
+            transform: scale(1);
+        }
+
+        .fechar-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2.2rem;
+            cursor: pointer;
+            color: var(--cor-principal);
+            font-weight: 900;
+            transition: color 0.3s;
+        }
+
+        .fechar-modal:hover {
+            color: var(--cor-destaque);
+        }
+
+        footer {
+            background-color: #0d0800;
+            color: var(--cor-texto-claro);
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 6rem;
+            border-top: 4px solid var(--cor-terracota);
+        }
+
+        footer p {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVIDADE (MEDIA QUERIES) */
+
+        /* ADAPTAÇÃO PARA TABLETS (Telas de até 1024px) */
+        @media (max-width: 1024px) {
+            header h1 {
+                font-size: 2.8rem;
+            }
+            .galeria {
+                grid-template-columns: repeat(2, 1fr); /* 2 colunas no tablet */
+                gap: 2rem;
+            }
+            .introducao {
+                padding: 2rem;
+            }
+        }
+
+        /* ADAPTAÇÃO PARA CELULARES (Telas de até 768px) */
+        @media (max-width: 768px) {
+            header {
+                min-height: 50vh;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            header p {
+                font-size: 1.1rem;
+            }
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav a {
+                width: 100%;
+                text-align: center;
+                padding: 0.6rem;
+            }
+            .galeria {
+                grid-template-columns: 1fr; /* 1 coluna inteira no celular */
+                gap: 1.8rem;
+            }
+            .introducao h2 {
+                font-size: 1.7rem;
+            }
+            .introducao p {
+                font-size: 1rem;
+            }
+            .ala-conteudo {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Raízes Negras e a Identidade Paranaense</h1>
+        <p>A presença, a força e a resistência da cultura afro-paranaense</p>
+    </header>
+
+    <nav>
+        <a href="#introducao">Início</a>
+        <a href="#quilombolas">Cultura Quilombola</a>
+        <a href="#trabalho">Erva-Mate & Açúcar</a>
+        <a href="#resistencia">Resistência</a>
+    </nav>
+
+    <div class="container">
+        
+        <section id="introducao" class="introducao">
+            <h2>Bem-vindo ao Museu Virtual</h2>
+            <p>Explore as contribuições fundamentais dos povos africanos e seus descendentes na construção histórica, econômica e cultural do estado do Paraná. Uma história de luta, força e identidade que moldou nossa terra.</p>
+        </section>
+
+        <main class="galeria">
+            
+            <article id="quilombolas" class="ala">
+                <div class="ala-conteudo">
+                    <h2>Cultura Quilombola no PR</h2>
+                    <p>O Paraná abriga dezenas de comunidades quilombolas reconhecidas, como a comunidade de Feixo, Paiol de Telha e Sutil. Estes territórios guardam tradições ancestrais, técnicas agrícolas sustentáveis, a culinária tradicional e a forte devoção religiosa que resistem ao tempo através das gerações.</p>
+                    <button class="btn-interagir btn-quilombola" onclick="abrirModal('quilombola')">Entrar na Ala Virtual</button>
+                </div>
+            </article>
+
+            <article id="trabalho" class="ala">
+                <div class="ala-conteudo">
+                    <h2>Ciclos da Erva-Mate e Açúcar</h2>
+                    <p>Ao contrário do que muitos livros de história tradicionais contaram, a mão de obra escravizada negra foi o motor econômico do Paraná. No litoral, moveram os engenhos de açúcar. No interior e na região de Curitiba, enfrentaram os desafios das matas para a colheita, transporte e processamento do "ouro verde" paranaense, a erva-mate.</p>
+                    <button class="btn-interagir btn-trabalho" onclick="abrirModal('trabalho')">Examinar Documentos</button>
+                </div>
+            </article>
+
+            <article id="resistencia" class="ala">
+                <div class="ala-conteudo">
+                    <h2>Resistência e Festividades</h2>
+                    <p>A resistência afro-paranaense se manifestou de muitas formas: nas fugas e formação de quilombos, mas também na manutenção da alegria e da fé. Festas como a Congada da Lapa e o Culto a São Benedito são provas vivas da preservação da identidade negra que pulsa fortemente no folclore e na alma do Paraná.</p>
+                    <button class="btn-interagir btn-resistencia" onclick="abrirModal('resistencia')">Ouvir as Memórias</button>
+                </div>
+            </article>
+
+        </main>
+    </div>
+
+    <div id="modalMuseu" class="modal">
+        <div class="modal-conteudo">
+            <span class="fechar-modal" onclick="fecharModal()">&times;</span>
+            <h3 id="modalTitulo" style="color: var(--cor-principal); margin-bottom: 1rem; font-weight: 900; text-transform: uppercase;"></h3>
+            <div id="modalCorpo" style="font-family: 'Segoe UI', sans-serif; font-weight: 500;"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Museu Virtual Raízes Negras. Desenvolvido para fins educativos e de preservação histórica.</p>
+    </footer>
+
+    <script>
+        const conteudos = {
+            quilombola: {
+                titulo: "Espaço Quilombola: Terra e Identidade",
+                corpo: "<p><strong>Item em Exibição:</strong> Tradição Oral e Território.</p><br><p>No Paraná, existem mais de 80 comunidades que se autodeclaram remanescentes de quilombos. O artesanato com palha e argila, a medicina natural baseada em ervas e as festas de terreiro são pilares da identidade local que mantém viva a conexão com a ancestralidade africana.</p>"
+            },
+            trabalho: {
+                titulo: "Arquivo Histórico: O Trabalho na Erva-Mate",
+                corpo: "<p><strong>Item em Exibição:</strong> Registros de Produção do Século XIX.</p><br><p>O Barão do Serro Azul e outros grandes produtores dependeram diretamente do conhecimento técnico e da força física dos trabalhadores negros para erguer o império da erva-mate no Paraná. Esta seção resgata a dignidade desses trabalhadores apagados pela história oficial.</p>"
+            },
+            resistencia: {
+                titulo: "Memorial da Resistência: A Congada da Lapa",
+                corpo: "<p><strong>Item em Exibição:</strong> Sons e Ritmos da Lapa.</p><br><p>A Congada é uma expressão cultural e religiosa que encena a coroação de um rei do Congo. Na cidade da Lapa (PR), essa tradição é um forte símbolo de resistência cultural, onde a música, a dança e a farda dos participantes celebram a liberdade e a união do povo negro.</p>"
+            }
+        };
+
+        function abrirModal(ala) {
+            const modal = document.getElementById('modalMuseu');
+            const titulo = document.getElementById('modalTitulo');
+            const corpo = document.getElementById('modalCorpo');
+
+            titulo.innerText = conteudos[ala].titulo;
+            corpo.innerHTML = conteudos[ala].corpo;
+            
+            modal.classList.add('mostrar');
+        }
+
+        function fecharModal() {
+            document.getElementById('modalMuseu').classList.remove('mostrar');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalMuseu');
+            if (event.target == modal) {
+                modal.classList.remove('mostrar');
+            }
+        }
+    </script>
+</body>
+</html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+print("File successfully updated with advanced custom CSS and responsive behaviors.")
+
+
+
+```
+
+```text
+File successfully updated with advanced custom CSS and responsive behaviors.
+
+
+```
+
+Aqui está o código atualizado do seu arquivo `index.html`. Foram aplicadas todas as melhorias visuais e interativas solicitadas:
+
+1. **Cores Temáticas Interligadas (Raízes Negras):** Utilização de tons de marrons profundos, dourados e terracota que trazem a sensação de ancestralidade e força da terra paranaense.
+2. **Pôr do Sol com Silhueta de Árvore Ancestral:** Inclusão de um pôr do sol degradê em CSS puro contendo a silhueta de uma árvore de raízes fortes fundida diretamente no cabeçalho através de um vetor SVG leve e otimizado (sem depender de links externos de imagens).
+3. **Tipografia Extra Bold / Black:** Aplicação de `font-weight: 900` e fontes robustas como `Arial Black` para dar aos títulos e chamadas um visual impactante e imponente.
+4. **Totalmente Responsivo (Computador, Tablet e Celular):** Adicionados Media Queries inteligentes que reajustam dinamicamente as colunas, menus e tamanho dos textos para se ajustarem perfeitamente a computadores de mesa, tablets e smartphones.
+5. **Transições de Tela Suaves:** Animações de `fadeIn` e transições cúbicas (`cubic-bezier`) aplicadas na abertura do site, no efeito de rolagem de página (`scroll-behavior: smooth`) e na abertura do painel interativo.
+6. **Botões Customizados por Categoria:** Cada botão agora possui um design exclusivo que reflete o contexto daquela aba (ex: dourado/terra para os Quilombos, verde-mate para o ciclo econômico e vermelho vibrante para a Resistência e Festividades).
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museu Virtual: Raízes Negras e a Identidade Paranaense</title>
+    <style>
+        /* Paleta de Cores Inspirada no Tema Raízes Negras e Pôr do Sol */
+        :root {
+            --cor-principal: #1a0f00; /* Marrom denso ancestral */
+            --cor-secundaria: #e67e22; /* Laranja pôr do sol */
+            --cor-terracota: #a04000;
+            --cor-texto-claro: #fcf3cf;
+            --cor-texto-escuro: #2c1a04;
+            --cor-card-fundo: rgba(255, 255, 255, 0.93);
+            --cor-destaque: #d35400;
+        }
+
+        /* Configurações Globais e Transição Suave */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Black', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #1a0f00;
+            color: var(--cor-texto-escuro);
+            line-height: 1.6;
+            overflow-x: hidden;
+            opacity: 0;
+            animation: fadeInScreen 1.2s ease-in-out forwards;
+        }
+
+        /* Animação de Transição de Tela Suave ao Carregar */
+        @keyframes fadeInScreen {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cabeçalho Magnífico com Fundo de Pôr do Sol e Silhueta de Árvore Ancestral */
+        header {
+            position: relative;
+            min-height: 75vh;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(26,15,0,0.95)), 
+                        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600'><defs><linearGradient id='sunset' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='%23ff4e50'/><stop offset='40%' stop-color='%23f9d423'/><stop offset='100%' stop-color='%231a0f00'/></linearGradient></defs><rect width='1440' height='600' fill='url(%23sunset)'/><path d='M720,600 C710,500 680,420 650,380 C600,380 550,340 520,300 C480,310 440,290 420,260 C430,230 470,220 500,240 C520,210 550,190 600,210 C620,170 600,120 650,80 C700,70 730,110 740,150 C780,130 830,120 860,160 C840,190 800,190 790,220 C830,230 870,260 850,300 C810,320 770,290 750,330 C740,390 730,500 720,600 Z' fill='%231a0f00'/><path d='M0,600 L1440,600 L1440,550 C1300,530 1100,570 900,540 C700,510 500,580 300,550 C150,535 50,560 0,550 Z' fill='%231a0f00'/></svg>");
+            background-size: cover;
+            background-position: center bottom;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            color: var(--cor-texto-claro);
+            border-bottom: 6px solid var(--cor-destaque);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 900; /* Extra Bold / Black */
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            text-shadow: 3px 3px 0px #000, -1px -1px 0px #000, 1px -1px 0px #000, -1px 1px 0px #000;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        header p {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f9d423;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            max-width: 800px;
+        }
+
+        /* Navegação Responsiva e Moderna */
+        nav {
+            background-color: #1a0f00;
+            border-bottom: 2px solid rgba(230, 126, 34, 0.3);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: var(--cor-texto-claro);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            margin: 0.3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border-radius: 30px;
+            border: 2px solid transparent;
+        }
+
+        nav a:hover {
+            background-color: var(--cor-secundaria);
+            color: var(--cor-principal);
+            transform: scale(1.05);
+            border-color: var(--cor-texto-claro);
+        }
+
+        /* Conteúdo Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .introducao {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 3rem;
+            background: var(--cor-card-fundo);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-left: 8px solid var(--cor-terracota);
+        }
+
+        .introducao h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--cor-principal);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .introducao p {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 1.2rem;
+            color: #3a2205;
+            font-weight: 600;
+        }
+
+        /* Grid da Galeria / Categorias */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .ala {
+            background: var(--cor-card-fundo);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border-top: 6px solid var(--cor-destaque);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ala:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(230, 126, 34, 0.3);
+        }
+
+        .ala-conteudo {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .ala-conteudo h2 {
+            color: var(--cor-principal);
+            margin-bottom: 1.2rem;
+            font-size: 1.6rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .ala-conteudo p {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            text-align: justify;
+            color: #4a2f0f;
+            font-weight: 500;
+            flex-grow: 1;
+        }
+
+        /* Botões Estilizados por Categoria */
+        .btn-interagir {
+            display: block;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-weight: 900;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--cor-texto-claro);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        /* Botão específico da categoria Quilombola (Tons Terrosos) */
+        .btn-quilombola {
+            background-color: #7e5109;
+            border-bottom: 4px solid #4a2f05;
+        }
+        .btn-quilombola:hover {
+            background-color: #a0670d;
+            transform: translateY(-2px);
+        }
+
+        /* Botão específico da categoria Erva-Mate/Açúcar (Verde Erva) */
+        .btn-trabalho {
+            background-color: #1e8449;
+            border-bottom: 4px solid #114b29;
+        }
+        .btn-trabalho:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        /* Botão específico da categoria Resistência (Vermelho Fogo/Luta) */
+        .btn-resistencia {
+            background-color: #922b21;
+            border-bottom: 4px solid #5c1b14;
+        }
+        .btn-resistencia:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Modal Interativo com Transição Suave */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.mostrar {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-conteudo {
+            background-color: var(--cor-texto-claro);
+            padding: 2.5rem;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.5);
+            border: 4px solid var(--cor-destaque);
+            transform: scale(0.8);
+            transition: transform 0.4s ease;
+        }
+
+        .modal.mostrar .modal-conteudo {
+            transform: scale(1);
+        }
+
+        .fechar-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2.2rem;
+            cursor: pointer;
+            color: var(--cor-principal);
+            font-weight: 900;
+            transition: color 0.3s;
+        }
+
+        .fechar-modal:hover {
+            color: var(--cor-destaque);
+        }
+
+        footer {
+            background-color: #0d0800;
+            color: var(--cor-texto-claro);
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 6rem;
+            border-top: 4px solid var(--cor-terracota);
+        }
+
+        footer p {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVIDADE (MEDIA QUERIES) */
+
+        /* ADAPTAÇÃO PARA TABLETS (Telas de até 1024px) */
+        @media (max-width: 1024px) {
+            header h1 {
+                font-size: 2.8rem;
+            }
+            .galeria {
+                grid-template-columns: repeat(2, 1fr); /* Divisão em 2 colunas */
+                gap: 2rem;
+            }
+            .introducao {
+                padding: 2rem;
+            }
+        }
+
+        /* ADAPTAÇÃO PARA CELULARES (Telas de até 768px) */
+        @media (max-width: 768px) {
+            header {
+                min-height: 50vh;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            header p {
+                font-size: 1.1rem;
+            }
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav a {
+                width: 100%;
+                text-align: center;
+                padding: 0.6rem;
+            }
+            .galeria {
+                grid-template-columns: 1fr; /* Coluna única empilhada */
+                gap: 1.8rem;
+            }
+            .introducao h2 {
+                font-size: 1.7rem;
+            }
+            .introducao p {
+                font-size: 1rem;
+            }
+            .ala-conteudo {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Raízes Negras e a Identidade Paranaense</h1>
+        <p>A presença, a força e a resistência da cultura afro-paranaense</p>
+    </header>
+
+    <nav>
+        <a href="#introducao">Início</a>
+        <a href="#quilombolas">Cultura Quilombola</a>
+        <a href="#trabalho">Erva-Mate & Açúcar</a>
+        <a href="#resistencia">Resistência</a>
+    </nav>
+
+    <div class="container">
+        
+        <section id="introducao" class="introducao">
+            <h2>Bem-vindo ao Museu Virtual</h2>
+            <p>Explore as contribuições fundamentais dos povos africanos e seus descendentes na construção histórica, econômica e cultural do estado do Paraná. Uma história de luta, força e identidade que moldou nossa terra.</p>
+        </section>
+
+        <main class="galeria">
+            
+            <article id="quilombolas" class="ala">
+                <div class="ala-conteudo">
+                    <h2>Cultura Quilombola no PR</h2>
+                    <p>O Paraná abriga dezenas de comunidades quilombolas reconhecidas, como a comunidade de Feixo, Paiol de Telha e Sutil. Estes territórios guardam tradições ancestrais, técnicas agrícolas sustentáveis, a culinária tradicional e a forte devoção religiosa que resistem ao tempo através das gerações.</p>
+                    <button class="btn-interagir btn-quilombola" onclick="abrirModal('quilombola')">Entrar na Ala Virtual</button>
+                </div>
+            </article>
+
+            <article id="trabalho" class="ala">
+                <div class="ala-conteudo">
+                    <h2>Ciclos da Erva-Mate e Açúcar</h2>
+                    <p>Ao contrário do que muitos livros de história tradicionais contaram, a mão de obra escravizada negra foi o motor econômico do Paraná. No litoral, moveram os engenhos de açúcar. No interior e na região de Curitiba, enfrentaram os desafios das matas para a colheita, transporte e processamento do "ouro verde" paranaense, a erva-mate.</p>
+                    <button class="btn-interagir btn-trabalho" onclick="abrirModal('trabalho')">Examinar Documentos</button>
+                </div>
+            </article>
+
+            <article id="resistencia" class="ala">
+                <div class="ala-conteudo">
+                    <h2>Resistência e Festividades</h2>
+                    <p>A resistência afro-paranaense se manifestou de muitas formas: nas fugas e formação de quilombos, mas também na manutenção da alegria e da fé. Festas como a Congada da Lapa e o Culto a São Benedito são provas vivas da preservação da identidade negra que pulsa fortemente no folclore e na alma do Paraná.</p>
+                    <button class="btn-interagir btn-resistencia" onclick="abrirModal('resistencia')">Ouvir as Memórias</button>
+                </div>
+            </article>
+
+        </main>
+    </div>
+
+    <div id="modalMuseu" class="modal">
+        <div class="modal-conteudo">
+            <span class="fechar-modal" onclick="fecharModal()">&times;</span>
+            <h3 id="modalTitulo" style="color: var(--cor-principal); margin-bottom: 1rem; font-weight: 900; text-transform: uppercase;"></h3>
+            <div id="modalCorpo" style="font-family: 'Segoe UI', sans-serif; font-weight: 500;"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Museu Virtual Raízes Negras. Desenvolvido para fins educativos e de preservação histórica.</p>
+    </footer>
+
+    <script>
+        const conteudos = {
+            quilombola: {
+                titulo: "Espaço Quilombola: Terra e Identidade",
+                corpo: "<p><strong>Item em Exibição:</strong> Tradição Oral e Território.</p><br><p>No Paraná, existem mais de 80 comunidades que se autodeclaram remanescentes de quilombos. O artesanato com palha e argila, a medicina natural baseada em ervas e as festas de terreiro são pilares da identidade local que mantém viva a conexão com a ancestralidade africana.</p>"
+            },
+            trabalho: {
+                titulo: "Arquivo Histórico: O Trabalho na Erva-Mate",
+                corpo: "<p><strong>Item em Exibição:</strong> Registros de Production do Século XIX.</p><br><p>O Barão do Serro Azul e outros grandes produtores dependeram diretamente do conhecimento técnico e da força física dos trabalhadores negros para erguer o império da erva-mate no Paraná. Esta seção resgata a dignidade desses trabalhadores apagados pela história oficial.</p>"
+            },
+            resistencia: {
+                titulo: "Memorial da Resistência: A Congada da Lapa",
+                corpo: "<p><strong>Item em Exibição:</strong> Sons e Ritmos da Lapa.</p><br><p>A Congada é uma expression cultural e religiosa que encena a coroação de um rei do Congo. Na cidade da Lapa (PR), essa tradição é um forte símbolo de resistência cultural, onde a música, a dança e a farda dos participantes celebram a liberdade e a união do povo negro.</p>"
+            }
+        };
+
+        function abrirModal(ala) {
+            const modal = document.getElementById('modalMuseu');
+            const titulo = document.getElementById('modalTitulo');
+            const corpo = document.getElementById('modalCorpo');
+
+            titulo.innerText = conteudos[ala].titulo;
+            corpo.innerHTML = conteudos[ala].corpo;
+            
+            modal.classList.add('mostrar');
+        }
+
+        function fecharModal() {
+            document.getElementById('modalMuseu').classList.remove('mostrar');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalMuseu');
+            if (event.target == modal) {
+                modal.classList.remove('mostrar');
+            }
+        }
+    </script>
+</body>
+</html>
+
+```
