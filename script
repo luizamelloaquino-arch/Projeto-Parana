@@ -1,0 +1,56 @@
+const salasMuseu = {
+    sala1: `
+        <h2>1. Introdução: Desconstruindo o Mito do "Paraná Europeu"</h2>
+        <p>Durante muito tempo, a narrativa oficial tentou desenhar uma identidade paranaense puramente ligada à imigração europeia do século XIX. No entanto, as paredes da história revelam uma verdade muito mais profunda e diversa. <strong>O apagamento histórico</strong> silenciou vozes que ergueram este estado muito antes dos primeiros navios europeus modernos aportarem.</p>
+        <p>A <strong>presença ancestral negra</strong> está cravada na base demográfica, econômica e cultural do Paraná desde o período colonial. Homens e mulheres negros trouxeram consigo saberes tecnológicos, força de trabalho e uma riqueza cultural que moldou a identidade de todo o território paranaense.</p>
+    `,
+    
+    sala2: `
+        <h2>2. Foco Geográfico e Econômico: O Trabalho e a Resistência</h2>
+        
+        <h3>A) O Litoral (Paranaguá) e o Ciclo do Açúcar</h3>
+        <p>O som do mar em <strong>Paranaguá</strong> guarda o eco de um passado de lutas. O porto local foi o grande <strong>Porto de Entrada</strong> de milhares de africanos escravizados, tornando-se o coração do escoamento da produção colonial. A <strong>força de trabalho negra</strong> foi o motor que ergueu os engenhos de açúcar, estruturou a complexa infraestrutura portuária e moldou os imponentes casarões de alvenaria e pedra que formam a arquitetura colonial do litoral paranaense.</p>
+        
+        <h3>B) O Planalto e a Economia da Erva-Mate</h3>
+        <p>Ao subirmos a serra em direção ao planalto, a história se embrenha pelas matas nativas. No século XIX, a economia paranaense encontrou seu grande ouro verde: a erva-mate. Os chamados <strong>Guaias e os Ervateiros</strong> — trabalhadores negros, em sua maioria escravizados ou libertos — foram a mão de obra indispensável no duro processo de coleta, no complexo preparo técnico conhecido como <strong>sapeco</strong> e no exaustivo transporte da erva.</p>
+        <p>Além disso, nos vastos horizontes dos Campos Gerais, a <strong>lida com o gado</strong> também contou com a presença marcante do negro na cultura tropeira, dominando as rotas, os segredos do laço e a condução das tropas.</p>
+        
+        <h3>C) A Região de Castro e o Quilombo Marujá</h3>
+        <p>Mas onde houve opressão, houve liberdade organizada. No coração da região de Castro, ergue-se o <strong>Quilombo Marujá</strong>. Nascido da coragem de homens e mulheres que romperam as correntes da escravidão, o Marujá se tornou um símbolo vivo de <strong>resistência ativa</strong>. Mais do que um refúgio físico isolado nas matas, o quilombo consolidou-se como um território sagrado de autonomia, manutenção de tradições religiosas, proteção da terra e celebração da ancestralidade que pulsa forte até os dias de hoje.</p>
+    `,
+    
+    sala3: `
+        <h2>3. Cultura e Regionalização Cultural Paranaense</h2>
+        <p>A cultura paranaense é ritmada por tambores e temperada por saberes africanos. Nas comunidades litorâneas, o famoso <strong>Fandango Caiçara</strong> traz em seu sapateado e na síncope musical uma herança direta da musicalidade e dos ritmos tradicionais trazidos da África.</p>
+        <p>No interior, cidades históricas como a Lapa celebram a força da fé e da memória através da <strong>Congada</strong> e das tradicionais <strong>Festas de São Benedito</strong>, manifestações onde a religiosidade e o sincretismo cultural se transformam em festa, dança e devoção.</p>
+        <p>Essa forte influência também se faz notar na mesa do paranaense. A <strong>culinária local</strong> herdou técnicas fundamentais de cozimento, o domínio e manejo preciso da mandioca, além de adaptações surpreendentes de pratos icônicos, como o próprio <strong>barreado</strong>, demonstrando que a identidade do estado também se constrói pelo paladar.</p>
+    `,
+    
+    sala4: `
+        <h2>4. Conexão Arte Paranaense: Estética de Resistência</h2>
+        
+        <h3>A) O Artesanato e a Argila como Documento Histórico</h3>
+        <p>Nas mãos dos artesãos quilombolas, a terra ganha voz. Através do conceito de <strong>"A Terra que Fala"</strong>, a argila (cerâmica) e o trançado de fibras naturais deixam de ser simples utensílios e passam a funcionar como verdadeiros documentos históricos. A <strong>estética quilombola no Paraná</strong> molda o barro para materializar uma cosmovisão rica, eternizando em formas visuais o cotidiano das comunidades, as memórias dos mais velhos e o grito de resistência contra séculos de opressão.</p>
+        
+        <h3>B) O Diálogo com a Iconografia Marajoara e Tapajônica (Pará)</h3>
+        <p>Existe uma linha invisível que conecta a arte dos povos tradicionais do Sul ao Norte do Brasil. Ao analisar os <strong>grafismos ancestrais</strong>, percebemos um paralelo fascinante entre os padrões geométricos e a simetria da famosa cerâmica de Marajó e de Tapajós (no Pará) com os traços encontrados na arte quilombola paranaense.</p>
+        <p>Esse rico <strong>simbolismo</strong> prova que essas criações não possuem um fim puramente decorativo. Trata-se de uma sofisticada <strong>escrita visual</strong> desenvolvida por indígenas e negros para preservar mitos, cosmologias, linhagens e identidades que o colonizador tentou apagar a todo custo. Manter vivas essas técnicas milenares de queima e modelagem manual é, acima de tudo, um ato político de <strong>resistência pela técnica</strong> e sobrevivência cultural.</p>
+    `,
+    
+    sala5: `
+        <h2>5. Conclusão: O Legado e a Identidade Hoje</h2>
+        <p>Olhar para o passado nos obriga a encarar e agir no presente. Hoje, a luta das comunidades quilombolas paranaenses gira em torno da garantia dos seus <strong>direitos territoriais</strong>, buscando a titulação oficial de suas terras e o direito à visibilidade e ao desenvolvimento sustentável.</p>
+        <p>A verdadeira <strong>identidade paranaense</strong> não cabe em uma única cor ou origem; ela é essencialmente plural, multifacetada e vibrante. Reconhecer, valorizar e celebrar as <strong>raízes negras do Paraná</strong> não é apenas um resgate histórico, mas um passo fundamental para a construção de um futuro baseado na reparação e na justiça social.</p>
+    `
+};
+
+// Exemplo de função para injetar o conteúdo HTML no seu elemento da página:
+function alternarSala(idDaSala) {
+    const painelConteudo = document.getElementById("conteudo-sala");
+    
+    if (salasMuseu[idDaSala]) {
+        painelConteudo.innerHTML = salasMuseu[idDaSala];
+    } else {
+        console.error("Sala não encontrada no banco de dados.");
+    }
+}
